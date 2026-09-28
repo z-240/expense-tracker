@@ -17,7 +17,19 @@ def add_expense():
      expenses.append(expense)
      print("Expense added successfully!")
 
-while True: # this creates an infinite loop that will keep showing the menu until the user chooses to exit.
+def view_expenses():
+    if not expenses:
+        print("No expenses to display.")
+    else:
+        print("\nExpenses:")
+        for expense in expenses:
+            print(f"- {expense['name']}: ${expense['amount']:.2f}")
+
+def show_total_spending():
+    total = sum(expense['amount'] for expense in expenses)
+    print(f"\nTotal spending: ${total:.2f}")
+
+    while True: # this creates an infinite loop that will keep showing the menu until the user chooses to exit.
         show_menu() # call the function to display the menu options
         choice = input("Choose an option: ")
 
