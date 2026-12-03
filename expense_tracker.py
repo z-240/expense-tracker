@@ -1,5 +1,5 @@
 def show_menu(): # we use a function rather than multiple prints so this can be displayed over and over again.
-    print("\nExpense Tracker")
+    print("\n---Expense Tracker---")
     print("1. Add expense")
     print("2. View expenses")
     print("3. Show total spending")
@@ -10,16 +10,20 @@ expenses = []
 def add_expense():
      name = input("Enter expense name: ")
      amount = float(input("Enter expense amount: "))
-     expense = {
-          "name": name,
-          "amount": amount
-     }
-     expenses.append(expense)
-     print("Expense added successfully!")
+     if amount <= 0:
+         print("Amount cannot be zero or negative. Please enter a valid amount.")
+         return
+     else:
+        expense = {
+            "name": name,
+            "amount": amount
+        }
+        expenses.append(expense)
+        print("Expense added successfully!")
 
 def view_expenses():
     if not expenses:
-        print("No expenses to display.")
+        print("There are no expenses to display.")
     else:
         print("\nExpenses:")
         for expense in expenses:
